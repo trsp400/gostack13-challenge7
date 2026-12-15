@@ -41,8 +41,6 @@ const actWait = async (amount = 0): Promise<void> => {
 
 describe('Dashboard', () => {
   it('should be able to list the total balance inside the cards', async () => {
-    const { getByTestId } = render(<App />);
-
     apiMock.onGet('transactions').reply(200, {
       transactions: [
         {
@@ -98,6 +96,7 @@ describe('Dashboard', () => {
       },
     });
 
+    const { getByTestId } = render(<App />);
     await actWait();
 
     expect(getByTestId('balance-income')).toHaveTextContent('R$ 6.000,00');
@@ -108,8 +107,6 @@ describe('Dashboard', () => {
   });
 
   it('should be able to list the transactions', async () => {
-    const { getByText } = render(<App />);
-
     apiMock.onGet('transactions').reply(200, {
       transactions: [
         {
@@ -165,6 +162,7 @@ describe('Dashboard', () => {
       },
     });
 
+    const { getByText } = render(<App />);
     await actWait();
 
     expect(getByText('Loan')).toBeTruthy();
